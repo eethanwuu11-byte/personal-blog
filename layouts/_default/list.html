@@ -1,0 +1,17 @@
+{{ define "main" }}
+<div class="listing">
+<a class="back" href="{{ site.Home.RelPermalink }}">← 首頁</a>
+{{ if and (eq .Kind "taxonomy") (eq .Data.Plural "categories") }}
+<h1>文章總覽</h1>
+{{ range site.Data.categories }}
+<section class="group"><h2>{{ .name }} <small>{{ .id }}</small></h2>
+{{ range where site.RegularPages "Params.categories" "intersect" (slice .id) }}
+<a class="row" href="{{ .RelPermalink }}"><time>{{ .Date.Format "2006.01.02" }}</time>{{ .Title }}{{ partial "icon" "up" }}</a>
+{{ else }}<p>目前尚無文章</p>{{ end }}</section>
+{{ end }}
+{{ else if eq .Kind "taxonomy" }}
+<h1>標籤索引</h1><div class="chips">{{ range .Data.Terms.Alphabetical }}<a href="{{ .Page.RelPermalink }}"># {{ .Page.Title }} · {{ .Count }}</a>{{ else }}目前尚無標籤{{ end }}</div>
+{{ else }}
+<h1>{{ .Title }}</h1><div class="cards">{{ range .Pages }}{{ partial "card" . }}{{ end }}</div>
+{{ end }}</div>
+{{ end }}

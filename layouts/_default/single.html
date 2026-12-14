@@ -1,0 +1,16 @@
+{{ define "main" }}
+<article class="article">
+<div class="article-head"><a class="back" href="{{ "categories/" | relURL }}">← 文章總覽</a>
+<div class="over">{{ range .GetTerms "categories" }}<a class="label" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }} {{ .ReadingTime }} 分鐘閱讀 {{ if eq hugo.Environment "demo" }}· 示範稿，尚未審閱{{ end }}</div>
+<h1>{{ .Title }}</h1><p>{{ .Description }}</p><div class="meta">發布 <time>{{ .Date.Format "2006.01.02" }}</time>　更新 <time>{{ .Lastmod.Format "2006.01.02" }}</time></div></div>
+<div class="reading">
+<aside><strong>文章目錄</strong>{{ .TableOfContents }}</aside>
+<div class="prose">{{ .Content }}
+<div class="chips">{{ range .GetTerms "tags" }}<a href="{{ .RelPermalink }}"># {{ .Title }}</a>{{ end }}</div></div>
+</div>
+</article>
+{{ $all := where site.RegularPages "Section" "posts" }}
+{{ $similar := $all.Related . }}
+{{ if not $similar }}{{ $similar = $all | complement (slice .) }}{{ end }}
+{{ with first 3 $similar }}<section class="collection"><h2>延伸閱讀</h2><div class="cards">{{ range . }}{{ partial "card" . }}{{ end }}</div></section>{{ end }}
+{{ end }}

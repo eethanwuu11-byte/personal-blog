@@ -1,0 +1,2 @@
+{{- $file := .Get 0 -}}
+<figure><img src="{{ printf "diagrams/%s.svg" $file | relURL }}" alt="{{ .Get 1 }}"><figcaption>{{ .Get 1 }} · <a download href="{{ printf "diagrams/%s.png" $file | relURL }}">下載 PNG</a></figcaption></figure>

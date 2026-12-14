@@ -1,0 +1,4 @@
+<article class="card" data-category="{{ index .Params.categories 0 }}" >
+<a href="{{ .RelPermalink }}"><div class="cover"><img alt="" loading="lazy" src="{{ printf "art/%s.svg" .Params.cover | relURL }}"></div>
+<div class="body"><div class="over"><span>{{ partial "category" . }}</span><i></i><time>{{ .Date.Format "2006.01.02" }}</time></div>
+<h3>{{ .Title }}</h3><p>{{ .Description }}</p></div></a></article>

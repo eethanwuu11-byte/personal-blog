@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{- $desc := .Description | default site.Params.description }}
+<title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}{{ if .IsHome }} ｜ 研究筆記{{ end }}</title>
+<meta name="description" content="{{ $desc }}">
+<meta name="color-scheme" content="light dark">
+{{ if eq hugo.Environment "demo" }}<meta name="robots" content="noindex,nofollow">{{ end }}
+<meta property="og:title" content="{{ .Title }}">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="{{ "art/social.png" | absURL }}">
+{{ if .IsPage }}<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}"><meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">{{ end }}
+<link rel="canonical" href="{{ .Permalink }}">
+<link rel="alternate" type="application/rss+xml" title="{{ site.Title }} RSS" href="{{ "index.xml" | relURL }}">
+<link rel="icon" href="{{ "art/mark.svg" | relURL }}">
+<script src="{{ "js/theme.js" | relURL }}"></script>
+<link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
+<script defer src="{{ "js/site.js" | relURL }}"></script>
+</head>
+<body data-base="{{ "" | relURL }}">
+<a class="skip" href="#main">跳至內容</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Title }} 首頁"><img alt="" src="{{ "art/mark.svg" | relURL }}" width="36" height="36">{{ site.Title }}<span>Research Notes</span></a>
+<nav id="nav" aria-label="主選單">
+<a {{ if .IsHome }}aria-current="page"{{ end }} href="{{ site.Home.RelPermalink }}">首頁</a>
+<a {{ if eq .Kind "taxonomy" }}aria-current="page"{{ end }} href="{{ "categories/" | relURL }}">文章總覽</a>
+<a href="{{ "tags/" | relURL }}">標籤</a>
+<a href="#about" data-about>關於</a>
+</nav>
+<div class="tools">
+<button id="search" aria-label="搜尋文章" title="搜尋文章 ( / )">{{ partial "icon" "search" }}<span>搜尋</span><kbd>/</kbd></button>
+<button id="theme" aria-label="切換深淺色" title="切換深淺色">{{ partial "icon" "moon" }}{{ partial "icon" "sun" }}</button>
+<button id="menu" aria-label="選單" aria-controls="nav" aria-expanded="false">{{ partial "icon" "menu" }}</button>
+</div>
+</div></header>
+<main class="wrap" id="main">{{ block "main" . }}{{ end }}</main>
+<footer class="wrap"><span>© {{ now.Year }} {{ site.Title }} &nbsp;·&nbsp; Research Notes</span>{{ if eq hugo.Environment "demo" }}<small>本機示範 · 文章尚未審閱</small>{{ end }}<a href="{{ "index.xml" | relURL }}">{{ partial "icon" "rss" }} RSS</a></footer>
+<dialog id="finder" aria-label="全文搜尋"><div class="qbar">{{ partial "icon" "search" }}<input type="search" id="query" placeholder="搜尋標題、內文或標籤…" aria-label="關鍵字"><button data-close aria-label="關閉搜尋">{{ partial "icon" "close" }}</button></div><div id="results" aria-live="polite"></div></dialog>
+<dialog id="about" aria-labelledby="about-title"><button data-close aria-label="關閉介紹">{{ partial "icon" "close" }}</button>
+<h2 id="about-title">關於{{ site.Title }}</h2><p>{{ site.Params.description }}</p><p>每一篇筆記從一個問題出發，先畫出全貌，再循著證據拆解機制，寫下哪些觀察會改變判斷。</p><a href="{{ "index.xml" | relURL }}">訂閱 RSS {{ partial "icon" "arrow" }}</a></dialog>
+</body></html>

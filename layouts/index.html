@@ -1,0 +1,23 @@
+{{ define "main" }}
+{{ $posts := where site.RegularPages "Section" "posts" }}
+{{ $p := first 1 (where $posts "Params.featured" true) | default (first 1 $posts) }}
+{{ range $p }}
+<article class="feature">
+<div class="lead">
+<div class="over"><span class="label">精選文章</span><span>{{ partial "category" . }}</span><i></i><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time></div>
+<h1><a href="{{ .RelPermalink }}">{{ $parts := split .Title "，" }}{{ if and (eq (len $parts) 2) (le (strings.RuneCount (index $parts 0)) 11) }}{{ index $parts 0 }}，<br>{{ index $parts 1 }}{{ else }}{{ .Title }}{{ end }}</a></h1>
+<p>{{ .Description }}</p>
+<div class="cta"><a href="{{ .RelPermalink }}" class="read">閱讀全文 {{ partial "icon" "arrow" }}</a><span>{{ partial "icon" "time" }}{{ .ReadingTime }} 分鐘閱讀</span></div>
+</div>
+<a href="{{ .RelPermalink }}" aria-label="{{ .Title }}" class="hero-art" tabindex="-1"><img src="{{ printf "art/%s.svg" .Params.cover | relURL }}" fetchpriority="high" alt=""></a>
+</article>
+{{ else }}
+<section class="feature welcome"><div class="lead"><div class="over"><span class="label">研究筆記</span> RESEARCH NOTES</div><h1>從系統看世界</h1><p>{{ site.Params.description }}</p><div class="cta"><a class="read" href="#about" data-about>關於{{ site.Title }} {{ partial "icon" "arrow" }}</a></div></div><div class="hero-art"><img src="{{ "art/chip.svg" | relURL }}" alt="晶片與電路板分層示意"></div></section>
+{{ end }}
+<section id="latest" class="collection">
+<div class="collection-top"><h2>最新文章</h2>
+<div class="filters" aria-label="文章分類" role="group"><button data-filter="" aria-pressed="true">全部</button>{{ range site.Data.categories }}<button data-filter="{{ .id }}" aria-pressed="false" title="{{ .id }}">{{ .name }}</button>{{ end }}</div>
+<div class="view" role="group" aria-label="檢視模式"><button data-view="grid" title="網格" aria-label="網格" aria-pressed="true">{{ partial "icon" "grid" }}</button><button data-view="list" aria-label="清單" title="清單" aria-pressed="false">{{ partial "icon" "list" }}</button></div></div>
+<div class="cards" id="cards">{{ range $posts }}{{ partial "card" . }}{{ end }}</div>
+<p class="empty" {{ if $posts }}hidden{{ end }}>這個分類目前還沒有已發表的文章。</p></section>
+{{ end }}

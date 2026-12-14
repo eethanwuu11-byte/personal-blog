@@ -1,0 +1,12 @@
+<svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+{{ if eq . "search" }}<circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/>
+{{ else if eq . "moon" }}<path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>
+{{ else if eq . "sun" }}<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+{{ else if eq . "arrow" }}<path d="M2 12h19m-6-6 6 6-6 6"/>
+{{ else if eq . "up" }}<path d="M5 19 19 5M5 5h14v14"/>
+{{ else if eq . "grid" }}<path fill="currentColor" stroke="none" d="M3 3h7.5v7.5H3zm10.5 0H21v7.5h-7.5zM3 13.5h7.5V21H3zm10.5 0H21V21h-7.5z"/>
+{{ else if eq . "list" }}<path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12"/>
+{{ else if eq . "close" }}<path d="m5 5 14 14M19 5 5 19"/>
+{{ else if eq . "menu" }}<path d="M2 6h20M2 12h20M2 18h20"/>
+{{ else if eq . "rss" }}<path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/><circle cx="5" cy="19" r="1.5" fill="currentColor"/>
+{{ else if eq . "time" }}<circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/>{{ end }}</svg>

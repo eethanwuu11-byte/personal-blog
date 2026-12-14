@@ -1,0 +1,17 @@
+[
+  {
+    "id": "Technology",
+    "name": "科技與 AI",
+    "cover": "grid"
+  },
+  {
+    "id": "Engineering",
+    "name": "工程實務",
+    "cover": "stack"
+  },
+  {
+    "id": "Systems Thinking",
+    "name": "系統思考",
+    "cover": "orbit"
+  }
+]

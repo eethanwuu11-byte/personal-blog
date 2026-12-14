@@ -1,0 +1,37 @@
+baseURL = "https://example.org/personal-blog/"
+title = "研序"
+languageCode = "zh-Hant"
+defaultContentLanguage = "zh-hant"
+hasCJKLanguage = true
+enableRobotsTXT = true
+disableKinds = ["section"]
+[params]
+description = "探索科技與工程之間的因果關係，記錄系統思考與知識管理方法。"
+[taxonomies]
+category = "categories"
+tag = "tags"
+[outputs]
+home = ["HTML", "RSS", "JSON"]
+taxonomy = ["HTML"]
+term = ["HTML"]
+[markup]
+  [markup.goldmark.renderer]
+  unsafe = false
+  [markup.highlight]
+  style = "bw"
+  lineNos = false
+  guessSyntax = false
+  [markup.tableOfContents]
+  startLevel = 2
+  endLevel = 3
+  ordered = false
+[related]
+threshold = 15
+includeNewer = true
+toLower = true
+[[related.indices]]
+name = "tags"
+weight = 80
+[[related.indices]]
+name = "categories"
+weight = 40
