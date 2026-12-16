@@ -79,3 +79,7 @@ gh pr view --json headRefOid --jq .headRefOid
 - 更改站名時調整 `hugo.toml`、簡介、社群圖片與品牌標題。新增分類也要檢查稿件篩選規範。
 - GitHub Actions 額外使用 Gitleaks 8.28.0 掃描提交歷史。自動檢查無法判斷所有個資、圖片文字、研究品質或真實人類身分。保護帳號，不要讓自動程式持有審閱者的授權。
 - `npm run build` 單獨執行只產出本機檔案。完整驗收用 `npm run ci`。手動建置若未設定 SITE_URL，使用測試網域 example.org。
+
+## Release 1.0
+
+首次正式部署公開學習部落格。
